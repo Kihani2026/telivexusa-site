@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Launchpad | TelivexUSA</title>
+<meta name="description" content="Launchpad is the guided monthly program for founders who want to build their business credit groundwork themselves. $79 membership, $59 per month on net 30 terms.">
+<meta property="og:title" content="Not Ready For Full Speed? Start On Launchpad">
+<meta property="og:description" content="The guided monthly program for founders who want to build it themselves. $59 per month, month to month.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.telivexusa.com/launchpad">
+<meta property="og:site_name" content="TelivexUSA">
+<meta property="og:image" content="https://www.telivexusa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A2138'/%3E%3Cpath d='M9 10h14v3h-5.5v11h-3V13H9z' fill='%239DF4F4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0B0E14;--ink-2:#12161F;--navy:#1A2138;--navy-2:#242C45;--cyan:#9DF4F4;--blue:#4D6BFE;--size:#9FB0FF;--text:#E6E8EF;--soft:#A8B0C4;--faint:#8A92A6;--line:#1E2536;--line-soft:#2A3245;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--text);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--cyan)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--cyan)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.015em}
+header{position:sticky;top:0;z-index:100;background:rgba(11,14,20,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+.wordmark{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.35rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+.wordmark strong{font-weight:700}
+.flag{border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.12);flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:2.2rem;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-decoration:none}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.cta{border:1px solid var(--cyan);padding:.6rem 1.4rem;color:var(--cyan);border-radius:999px}
+@media(max-width:900px){.nav-links{display:none}}
+.btn{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:1.1rem 2.4rem;border:1px solid transparent;border-radius:999px;transition:all .35s ease;min-height:44px}
+.btn-cyan{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+.btn-cyan:hover{background:transparent;color:var(--cyan)}
+.btn-light{border-color:rgba(230,232,239,.25);color:var(--text)}
+.btn-light:hover{background:var(--text);color:var(--ink)}
+.hero{background:radial-gradient(ellipse 55% 50% at 78% 18%,rgba(77,107,254,.14),transparent 70%),var(--ink);padding:clamp(4.5rem,10vw,7.5rem) 0 clamp(3.5rem,7vw,5rem);border-bottom:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:.7rem;border:1px solid var(--line-soft);background:rgba(26,33,56,.55);border-radius:999px;padding:.5rem 1.1rem}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:1.6rem 0 1rem;max-width:18ch;color:#F7F9FF;text-wrap:balance}
+.hero h1 strong{color:var(--cyan);font-weight:700}
+.sub{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--soft);line-height:1.3}
+.sub strong{color:var(--text);font-weight:700}
+.lede{font-size:1.0625rem;line-height:1.8;color:var(--soft);max-width:56ch;margin-top:1.6rem}
+.lede strong{color:var(--text);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+.block{padding:clamp(4rem,8vw,6.5rem) 0}
+.block+.block{border-top:1px solid var(--line)}
+.alt{background:var(--ink-2)}
+.grid{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+.tier{flex:1 1 380px;border:1px solid var(--cyan);border-radius:14px;background:linear-gradient(180deg,rgba(26,33,56,.55),var(--ink) 55%);padding:3rem 2.4rem;display:flex;flex-direction:column;position:relative}
+.badge{position:absolute;top:0;right:0;background:var(--cyan);color:var(--ink);font-size:9px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;padding:.5rem .9rem;border-radius:0 14px 0 0}
+.size{font-size:10px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--size)}
+.name{font-family:var(--serif);font-size:2.3rem;line-height:1.05;margin-top:.5rem;color:var(--cyan)}
+.stack{margin-top:1rem;font-size:.75rem;line-height:1.6;color:var(--faint)}
+.prices{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2rem}
+.price{font-family:var(--serif);font-size:2.5rem;line-height:1;white-space:nowrap}
+.price sup{font-size:.95rem;color:var(--cyan);margin-right:.15rem}
+.term{margin-top:.5rem;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.tier ul{list-style:none;margin:2rem 0;padding-top:1.6rem;border-top:1px solid var(--line);flex:1}
+.tier li{display:flex;justify-content:space-between;gap:1rem;font-size:.8125rem;padding:.55rem 0;color:var(--soft)}
+.tier li strong{font-weight:500;color:var(--text);text-align:right}
+.tier .btn{text-align:center;width:100%}
+.side{flex:1.3 1 420px;display:flex;flex-direction:column;gap:24px}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--ink);padding:2rem}
+.panel h3{font-size:1.6rem;margin:.8rem 0 1rem;color:#F7F9FF}
+.panel p{font-size:.875rem;color:var(--soft);line-height:1.8}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.2rem}
+.ladder div{background:var(--ink-2);padding:1.1rem 1rem}
+.ladder .on{background:var(--navy)}
+.ladder small{display:block;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--size)}
+.ladder b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;margin-top:.25rem;color:var(--text)}
+.ladder .on b{color:var(--cyan)}
+.ladder span{font-size:11px;color:var(--soft)}
+@media(max-width:600px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{margin-top:2.4rem;padding:1.4rem 1.7rem;border-left:2px solid var(--cyan);background:rgba(157,244,244,.04);font-size:.8125rem;line-height:1.75;color:var(--soft);max-width:90ch}
+.note strong{color:var(--text);font-weight:500}
+.fine{margin-top:1rem;font-size:.75rem;line-height:1.8;color:var(--faint);max-width:90ch}
+.head{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;margin-bottom:3rem}
+.head h2{font-size:clamp(2rem,3.6vw,2.8rem)}
+@media(max-width:860px){.head{grid-template-columns:1fr;gap:1rem}}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:1.5rem 0}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:2rem;font-family:var(--serif);font-size:1.35rem;color:var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);color:var(--cyan)}
+.faq details[open] summary::after{content:"–"}
+.faq summary:hover{color:var(--cyan)}
+.faq details p{margin-top:1rem;font-size:.9375rem;line-height:1.85;color:var(--soft);max-width:68ch}
+.closing{background:radial-gradient(ellipse 70% 60% at 50% 110%,rgba(77,107,254,.16),transparent 70%),var(--navy);padding:clamp(4.5rem,10vw,7rem) 0;text-align:center;border-top:1px solid var(--line)}
+.closing h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:1.4rem auto 1rem;max-width:22ch;color:#F7F9FF;text-wrap:balance}
+.closing h2 strong{color:var(--cyan);font-weight:700}
+.closing .actions{justify-content:center}
+.closing p{margin-top:1.2rem;font-size:.8125rem;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:2.6rem 0;background:var(--ink)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.foot .wordmark{font-size:1rem}
+.tag{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.legal{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.6rem;font-size:.6875rem;line-height:1.9;color:var(--faint)}
+.legal a{color:var(--faint);text-decoration:none;margin-right:1.4rem}
+.legal a:hover{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:600px){.wrap{padding:0 22px}.tier{padding:2.4rem 1.6rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a href="/" class="wordmark"><svg class="flag" viewBox="0 0 19 13" width="19" height="13" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><g fill="#B22234"><rect width="19" height="1"/><rect y="2" width="19" height="1"/><rect y="4" width="19" height="1"/><rect y="6" width="19" height="1"/><rect y="8" width="19" height="1"/><rect y="10" width="19" height="1"/><rect y="12" width="19" height="1"/></g><rect width="8" height="7" fill="#3C3B6E"/></svg><span>Telivex<strong>USA</strong></span></a>
+<ul class="nav-links">
+<li><a href="/#packages">Packages</a></li>
+<li><a href="#launchpad">Launchpad</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#join" class="cta">Ask A Success Agent</a></li>
+</ul>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<span class="pill"><span class="dot"></span><span class="eyebrow">Package 04 · Do It Yourself</span></span>
+<h1>Not Ready For Full Speed? Start On <strong>Launchpad</strong></h1>
+<p class="sub">The Best Way To Launch Your <strong>Business Credit Excellence</strong> Journey</p>
+<p class="lede">Ignite, Turbocharge and Maximize are done for you at 100 miles an hour. <strong>Launchpad</strong> is the guided monthly program for founders who want to build it themselves. You do the work. We hand you the map and check your progress every month.</p>
+<div class="actions">
+<a href="#launchpad" class="btn btn-cyan">See Launchpad</a>
+<a href="/#packages" class="btn btn-light">Compare All Packages</a>
+</div>
+</div>
+</section>
+
+<section class="block alt" id="launchpad">
+<div class="wrap">
+<div class="grid">
+<div class="tier">
+<span class="badge">Guided DIY</span>
+<p class="size">Self</p>
+<p class="name">Launchpad</p>
+<p class="stack">Where every launch begins. Your groundwork, guided month by month.</p>
+<div class="prices">
+<div><p class="price"><sup>$</sup>79</p><p class="term">One Time · Membership Fee</p></div>
+<div><p class="price"><sup>$</sup>59</p><p class="term">Per Month · Net 30 Terms</p></div>
+</div>
+<ul>
+<li><span>NAP &amp; Web Cleanup</span><strong>Included</strong></li>
+<li><span>Banking Setup</span><strong>Included*</strong></li>
+<li><span>Business Credit Setup</span><strong>Included</strong></li>
+<li><span>Net 30 Account</span><strong>With TelivexUSA</strong></li>
+<li><span>Trade Reference Letters</span><strong>After 3 Monthly Payments</strong></li>
+<li><span>Term</span><strong>Month To Month</strong></li>
+</ul>
+<a href="mailto:support@telivexusa.com?subject=Join%20Launchpad" class="btn btn-cyan">Join Launchpad</a>
+</div>
+<div class="side">
+<div class="panel">
+<p class="eyebrow">Built For Founders Who DIY</p>
+<h3>Your Groundwork, Done Right.</h3>
+<p>Clean up how your business shows up online, get your banking in place and set up your business credit profile on your EIN. Launchpad guides every step so nothing is missed.</p>
+</div>
+<div class="panel">
+<p class="eyebrow">Your Path Up</p>
+<div class="ladder">
+<div class="on"><small>Self</small><b>Launchpad</b><span>DIY · $59/Mo</span></div>
+<div><small>Start</small><b>Ignite</b><span>DFY · $449/Mo</span></div>
+<div><small>Stack</small><b>Turbocharge</b><span>DFY · $899/Mo</span></div>
+<div><small>Scale</small><b>Maximize</b><span>DFY · $1,499/Mo</span></div>
+</div>
+<p style="margin-top:1rem">Ready to go faster? Move up to any done-for-you package at any time.</p>
+</div>
+</div>
+</div>
+<p class="note"><strong>*Banking Setup.</strong> We guide you through preparing your business bank account application. Approvals &amp; accounts are solely determined by each individual bank's eligibility criteria &amp; guidelines.</p>
+<p class="fine">Launchpad is a business service billed on net 30 terms. Trade Reference Letters state your actual payment record only. We do not pull, change or guarantee any credit score or lending decision.</p>
+</div>
+</section>
+
+<section class="block" id="faq">
+<div class="wrap">
+<div class="head"><div><p class="eyebrow">Details</p><h2>Launchpad Questions.</h2></div><div></div></div>
+<div class="faq">
+<details open><summary>What Does The $79 Membership Fee Cover?</summary><p>It is your one-time entry into the Launchpad program. Your services are covered by the $59 monthly fee.</p></details>
+<details><summary>What Do I Get Each Month?</summary><p>NAP and web cleanup, banking setup support and business credit setup, guided step by step for as long as you are a member.</p></details>
+<details><summary>Is Launchpad A Net 30 Account?</summary><p>Yes. Your Launchpad membership is a net 30 account with TelivexUSA. You receive services first and pay each invoice within 30 days.</p></details>
+<details><summary>When Can I Get A Trade Reference Letter?</summary><p>After 3 monthly payments. Each letter states your actual payment record with TelivexUSA.</p></details>
+<details><summary>Can I Upgrade Later?</summary><p>Yes. You can move up to Ignite, Turbocharge or Maximize at any time. Ask a Success Agent.</p></details>
+<details><summary>Who Can Join?</summary><p>US LLCs with an EIN. International Founders are welcome and should check banking eligibility on our homepage first.</p></details>
+</div>
+</div>
+</section>
+
+<section class="closing" id="join">
+<div class="wrap">
+<p class="eyebrow">Begin</p>
+<h2>Start On <strong>Launchpad</strong> Today</h2>
+<div class="actions"><a href="mailto:support@telivexusa.com?subject=Join%20Launchpad" class="btn btn-cyan">Ask A Success Agent</a></div>
+<p>support@telivexusa.com</p>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="foot">
+<a href="/" class="wordmark"><svg class="flag" viewBox="0 0 19 13" width="19" height="13" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><g fill="#B22234"><rect width="19" height="1"/><rect y="2" width="19" height="1"/><rect y="4" width="19" height="1"/><rect y="6" width="19" height="1"/><rect y="8" width="19" height="1"/><rect y="10" width="19" height="1"/><rect y="12" width="19" height="1"/></g><rect width="8" height="7" fill="#3C3B6E"/></svg><span>Telivex<strong>USA</strong></span></a>
+<p class="tag">Business Credit Excellence</p>
+</div>
+<div class="legal">
+<p>TelivexUSA Business Solutions LLC helps US LLCs build Business Credit on their EIN.</p>
+<p>TelivexUSA is independent and not affiliated with any credit bureau, lender or account provider.</p>
+<p>We do not pull, change or guarantee any credit score or lending decision. Lenders make their own decisions.</p>
+<p style="margin-top:1rem">© 2026 TelivexUSA Business Solutions LLC · 30 N Gould St Ste 65467, Sheridan, WY 82801</p>
+<p style="margin-top:.6rem"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Refunds</a></p>
+</div>
+</div>
+</footer>
+</body>
+</html>
