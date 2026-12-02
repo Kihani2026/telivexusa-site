@@ -236,7 +236,10 @@
   .lp-line:hover{color:var(--cyan);}
   .lp-line{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:1rem 1.8rem;border:3px solid #8B1A1A;background:rgba(139,26,26,.18);}
   .lp-line{position:relative;}
-  .lp-new{position:absolute;top:-.8rem;left:-3px;background:#8B1A1A;color:#FFFFFF;font-family:var(--sans,inherit);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .6rem;line-height:1.2;}
+  .lp-arrow{display:inline-block;color:#8B1A1A;font-weight:900;font-size:1.25em;line-height:1;animation:lpNudge 3s ease-in-out infinite;}
+  @keyframes lpNudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(7px)}90%{transform:translateX(0)}}
+  @media(prefers-reduced-motion:reduce){.lp-arrow{animation:none}}
+  .lp-new{position:absolute;bottom:-.8rem;right:-3px;background:#8B1A1A;color:#FFFFFF;font-family:var(--sans,inherit);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .6rem;line-height:1.2;}
   @media(max-width:960px){.tiers{grid-template-columns:1fr;max-width:440px;margin:0 auto;}}
 
   /* TIMELINE */
@@ -650,7 +653,7 @@
       </div>
     </div>
     <div class="legend"><span class="a">Package Name</span><span class="b">Package Size</span></div>
-    <a href="/launchpad" class="lp-line"><span class="lp-new">Start Here</span>Not Ready For Full Speed? Start On <strong>Launchpad</strong> →</a>
+    <a href="/launchpad" class="lp-line"><span class="lp-new">Start Here</span>Not Ready For Full Speed? Start On <strong>Launchpad</strong> <span class="lp-arrow">→</span></a>
 
     <p class="bank-note">
       <strong>*Business Bank Account Application Included.</strong>
