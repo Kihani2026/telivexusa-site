@@ -176,8 +176,29 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0;background:var(--ink)}
 <li><span>Printable Tick List</span><strong>Included</strong></li>
 <li><span>Delivery</span><strong>Instant Download</strong></li>
 </ul>
-<a href="#buy" id="mc-buy" class="btn btn-cyan" style="opacity:.55;pointer-events:none">Get Your Checklist</a>
-<p class="term" id="mc-note" style="margin-top:.6rem">Choose your country to continue.</p>
+<div id="mc-btns">
+<a href="#buy" id="mc-wait" class="btn btn-cyan" style="opacity:.55;pointer-events:none">Get Your Checklist</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Canada&amp;wanted=true" data-c="CA" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Canada Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20China&amp;wanted=true" data-c="CN" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The China Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Egypt&amp;wanted=true" data-c="EG" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Egypt Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Ethiopia&amp;wanted=true" data-c="ET" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Ethiopia Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20France&amp;wanted=true" data-c="FR" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The France Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Germany&amp;wanted=true" data-c="DE" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Germany Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Ghana&amp;wanted=true" data-c="GH" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Ghana Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20India&amp;wanted=true" data-c="IN" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The India Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Israel&amp;wanted=true" data-c="IL" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Israel Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Rwanda&amp;wanted=true" data-c="RW" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Rwanda Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20South%20Africa&amp;wanted=true" data-c="ZA" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The South Africa Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Spain&amp;wanted=true" data-c="ES" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Spain Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Tanzania&amp;wanted=true" data-c="TZ" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Tanzania Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Turkey&amp;wanted=true" data-c="TR" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Turkey Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Uganda&amp;wanted=true" data-c="UG" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Uganda Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20The%20United%20Arab%20Emirates&amp;wanted=true" data-c="AE" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The United Arab Emirates Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20The%20United%20Kingdom&amp;wanted=true" data-c="GB" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The United Kingdom Checklist · $49</a>
+<a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Zambia&amp;wanted=true" data-c="ZM" class="btn btn-cyan gumroad-button mc-g" style="display:none">Get The Zambia Checklist · $49</a>
+</div>
+<p class="term" id="mc-note" style="margin-top:.6rem">Choose your country to continue. Secure checkout by Gumroad opens right here on this page.</p>
+<p class="term" style="margin-top:.8rem">Prefer to pay by card through Stripe? <a href="#buy" id="mc-stripe" style="color:var(--cyan)">Pay With Stripe</a></p>
 </div>
 <div class="side">
 <div class="panel">
@@ -201,7 +222,7 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0;background:var(--ink)}
 <div class="head"><div><p class="eyebrow">Details</p><h2>Checklist Questions.</h2></div><div></div></div>
 <div class="faq">
 <details open><summary>Which Country Do I Pick?</summary><p>The country you live in. Mercury decides by where you live, not by your passport. Your checklist covers every passport case for that country.</p></details>
-<details><summary>How Do I Get It?</summary><p>Right after you pay you land on the download page for your country. Your receipt arrives by email.</p></details>
+<details><summary>How Do I Get It?</summary><p>Checkout by Gumroad opens on this page. Right after you pay you can download your checklist, and a copy with your receipt arrives by email. Each copy carries the buyer's email.</p></details>
 <details><summary>Do I Need A US LLC First?</summary><p>Yes. Mercury opens accounts for US companies. Your LLC, EIN letter and Operating Agreement should be ready before you apply.</p></details>
 <details><summary>Does It Guarantee Approval?</summary><p>No. Mercury decides on its own risk rules and does not explain a decline. The checklist helps you send a complete and consistent application.</p></details>
 <details><summary>Can I Get A Refund?</summary><p>See our <a href="/refunds.html" style="color:var(--cyan)">Refund Policy</a>.</p></details>
@@ -218,8 +239,11 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0;background:var(--ink)}
 </div>
 </section>
 <script>
-(function(){var L={};var s=document.getElementById('mc-country'),b=document.getElementById('mc-buy'),n=document.getElementById('mc-note');
-s.addEventListener('change',function(){var u=L[s.value];if(s.value&&u){b.href=u;b.style.opacity=1;b.style.pointerEvents='auto';n.textContent='Checklist for '+s.options[s.selectedIndex].text+', $49.';}else if(s.value){b.style.opacity=.55;b.style.pointerEvents='none';n.textContent='Checkout opens once this page goes live.';}else{b.style.opacity=.55;b.style.pointerEvents='none';n.textContent='Choose your country to continue.';}});})();
+(function(){var S={};var s=document.getElementById('mc-country'),w=document.getElementById('mc-wait'),n=document.getElementById('mc-note'),st=document.getElementById('mc-stripe');
+s.addEventListener('change',function(){var g=document.querySelectorAll('.mc-g');for(var i=0;i<g.length;i++)g[i].style.display=g[i].getAttribute('data-c')===s.value?'inline-flex':'none';w.style.display=s.value?'none':'inline-flex';n.textContent=s.value?'Secure checkout by Gumroad. Your copy carries your email and arrives instantly.':'Choose your country to continue. Secure checkout by Gumroad opens right here on this page.';st.href=S[s.value]||'#buy';});
+st.addEventListener('click',function(e){if(!S[s.value]){e.preventDefault();n.textContent=s.value?'Stripe checkout for this country opens once the page goes live.':'Choose your country first.';}});})();
+</script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </script>
 </main>
 <footer>
