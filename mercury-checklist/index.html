@@ -198,7 +198,6 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0;background:var(--ink)}
 <a href="https://vexowl.gumroad.com/l/mercury-checklist?variant=For%20Founders%20In%20Zambia&amp;wanted=true" data-c="ZM" class="btn btn-cyan mc-g" style="display:none">Get The Zambia Checklist · $49</a>
 </div>
 <p class="term" id="mc-note" style="margin-top:.6rem">Choose your country to continue. Secure checkout by Gumroad opens right here on this page.</p>
-<p class="term" style="margin-top:.8rem">Prefer to pay by card through Stripe? <a href="#buy" id="mc-stripe" style="color:var(--cyan)">Pay With Stripe</a></p>
 </div>
 <div class="side">
 <div class="panel">
@@ -239,9 +238,9 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0;background:var(--ink)}
 </div>
 </section>
 <script>
-(function(){var S={};var s=document.getElementById('mc-country'),w=document.getElementById('mc-wait'),n=document.getElementById('mc-note'),st=document.getElementById('mc-stripe');
-s.addEventListener('change',function(){var g=document.querySelectorAll('.mc-g');for(var i=0;i<g.length;i++)g[i].style.display=g[i].getAttribute('data-c')===s.value?'inline-flex':'none';w.style.display=s.value?'none':'inline-flex';n.textContent=s.value?'Secure checkout by Gumroad. Your copy carries your email and arrives instantly.':'Choose your country to continue. Secure checkout by Gumroad opens right here on this page.';st.href=S[s.value]||'#buy';});
-st.addEventListener('click',function(e){if(!S[s.value]){e.preventDefault();n.textContent=s.value?'Stripe checkout for this country opens once the page goes live.':'Choose your country first.';}});})();
+(function(){var S={};var s=document.getElementById('mc-country'),w=document.getElementById('mc-wait'),n=document.getElementById('mc-note');
+s.addEventListener('change',function(){var g=document.querySelectorAll('.mc-g');for(var i=0;i<g.length;i++)g[i].style.display=g[i].getAttribute('data-c')===s.value?'inline-flex':'none';w.style.display=s.value?'none':'inline-flex';n.textContent=s.value?'Secure checkout by Gumroad. Your copy carries your email and arrives instantly.':'Choose your country to continue. Secure checkout by Gumroad opens right here on this page.';});
+})();
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
 </script>
