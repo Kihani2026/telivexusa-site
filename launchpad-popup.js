@@ -42,7 +42,7 @@
   var html = '' +
     '<div class="tvx-lp" role="dialog" aria-modal="true" aria-labelledby="tvx-lp-h">' +
       '<button class="tvx-lp-x" type="button" aria-label="Close">&times;</button>' +
-      '<div class="tvx-lp-flag">' + flag + '<span class="tvx-lp-eye">Launchpad · New Year Offer</span></div>' +
+      '<div class="tvx-lp-flag">' + flag + '<span class="tvx-lp-eye">Launchpad · 2027 Promo</span></div>' +
       '<h2 id="tvx-lp-h">Build Business Credit The SMART Way</h2>' +
       '<p class="tvx-lp-sub">EIN Only · No SSN · No PG</p>' +
       '<ul>' +
@@ -51,7 +51,7 @@
         '<li>Business Credit File Setup</li>' +
         '<li>Get Your First Net 30 Account</li>' +
       '</ul>' +
-      '<div class="tvx-lp-price"><b>$0</b><span>To Join Through 31 Jan (Usually $79) · Then $59 A Month, Net 30</span></div>' +
+      '<div class="tvx-lp-price"><b>$0</b><span>To Join For A Limited Time (Usually $79) · Then $59 A Month, Net 30</span></div>' +
       '<a class="tvx-lp-go" href="' + JOIN + '" rel="noopener">Join Free</a>' +
       '<a class="tvx-lp-more" href="' + MORE + '">See What\u2019s Included</a>' +
     '</div>';
