@@ -49,7 +49,7 @@
         '<li>Banking Setup</li>' +
         '<li>Web Cleanup Guidance</li>' +
         '<li>Business Credit File Setup</li>' +
-        '<li>Pay On Net 30 Terms</li>' +
+        '<li>Get Your First Net 30 Account</li>' +
       '</ul>' +
       '<div class="tvx-lp-price"><b>$0</b><span>Free Membership (Usually $79) · Then $59 A Month, Net 30</span></div>' +
       '<a class="tvx-lp-go" href="' + JOIN + '" rel="noopener">Join Free</a>' +
