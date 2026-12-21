@@ -16,6 +16,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/ref.js"></script>
 <style>
 @font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E0063,U+E0065,U+E0067,U+E006C,U+E006E,U+E0073-E0074,U+E0077,U+E007F;src:url("https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.10/dist/TwemojiCountryFlags.woff2") format("woff2");font-display:swap}
 :root{color-scheme:light dark;--navy:#0b0e14;--royal:#1f2a5a;--aqua:#9df4f4;--red:#b22234;--blue:#3c3b6e;--bg:light-dark(#ffffff,#0b0e14);--ink:light-dark(#0b0e14,#eef1f7);--mute:light-dark(#4b5163,#a8b0c4);--panel:light-dark(#eef1f8,#141b34);--line:light-dark(#d3d8e6,#26305a);--accent:light-dark(#1f2a5a,#9df4f4);--ok:light-dark(#1f7a4d,#5fd39a)}
@@ -260,6 +261,7 @@ let edition="us",country=null,last=null;
 function route(){
 const raw=location.hash.slice(1).toLowerCase();const [h,r=""]=raw.split("--");
 ref=/^[a-z0-9-]{2,60}$/.test(r)?title(r):"";
+if(window.TVX_REF&&TVX_REF.name)ref=TVX_REF.name;
 if(h==="abroad"){edition="ab";country=null;}
 else if(bySlug[h]){edition="ab";country=bySlug[h];}
 else{edition="us";country=null;}
@@ -303,7 +305,7 @@ last=all?{score:total,band,edition:edition==="us"?"US":"Founders Abroad",country
 if(all)makeCard();
 }
 
-function shareUrl(){const tag=ref?"--"+slug(ref):"";return SITE+"#"+(country?slug(country[0]):edition==="ab"?"abroad":"us")+tag;}
+function shareUrl(){const tag=ref?"--"+slug(ref):"";const R=window.TVX_REF||{};return SITE+(R.code?"?ref="+R.code+(R.bySlug?"&by="+R.bySlug:""):"")+"#"+(country?slug(country[0]):edition==="ab"?"abroad":"us")+tag;}
 function shareText(){return `My Telivex Score is ${last.score} out of 100${country?` as a founder in ${country[0]}`:""}. Check yours free: ${shareUrl()}`;}
 
 const LOGO=new Image();LOGO.src=document.querySelector(".top img").src;LOGO.onload=()=>{if(last)makeCard();};
@@ -337,7 +339,7 @@ if(!FORM_ENDPOINT){m.textContent="Preview only: on the live site this sends your
 $("l_go").disabled=true;m.textContent="Sending...";
 const fd=new FormData();
 const add=(k,v)=>fd.append(k,v==null?"":String(v));
-add("EMAIL",email);add("FIRSTNAME",name);add("SCORE",last.score);add("BAND",last.band);add("EDITION",last.edition);add("COUNTRY",last.country);add("SHARED_BY",ref);
+add("EMAIL",email);add("FIRSTNAME",name);add("SCORE",last.score);add("BAND",last.band);add("EDITION",last.edition);add("COUNTRY",last.country);add("SHARED_BY",((window.TVX_REF&&TVX_REF.code?TVX_REF.code+" ":"")+ref).trim());
 add("PLAN",last.plan.join(" | "));add("FIX1",last.plan[0]||"");add("FIX2",last.plan[1]||"");add("FIX3",last.plan[2]||"");add("email_address_check","");add("locale","en");
 fetch(FORM_ENDPOINT,{method:"POST",mode:"no-cors",body:fd})
 .then(()=>{m.textContent="Sent. Check your inbox for your fix plan.";$("lead").reset();})

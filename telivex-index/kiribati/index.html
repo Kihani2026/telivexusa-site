@@ -15,6 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A2138'/%3E%3Cpath d='M9 10h14v3h-5.5v11h-3V13H9z' fill='%239DF4F4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/ref.js"></script>
 <style>
 @font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF;src:url("https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.10/dist/TwemojiCountryFlags.woff2") format("woff2");font-display:swap}
 :root{color-scheme:light dark;--navy:#0b0e14;--royal:#1f2a5a;--aqua:#9df4f4;--red:#b22234;--bg:light-dark(#ffffff,#0b0e14);--ink:light-dark(#0b0e14,#eef1f7);--mute:light-dark(#4b5163,#a8b0c4);--panel:light-dark(#eef1f8,#141b34);--line:light-dark(#d3d8e6,#26305a);--accent:light-dark(#1f2a5a,#9df4f4)}
@@ -113,10 +114,11 @@ footer a{color:var(--aqua)}
 </div></main>
 <script>{
 const name="Kiribati",score=60,base="https://www.telivexusa.com/telivex-index/kiribati/";
-const ref=(location.hash.slice(1).match(/^[a-z]+(-[a-z]+)+$/)||[""])[0];
-const pretty=ref?ref.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" "):"";
+const R=window.TVX_REF||{};const href_=(location.hash.slice(1).match(/^[a-z]+(-[a-z]+)+$/)||[""])[0];
+const pretty=R.name||(href_?href_.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" "):"");
+const ref=R.bySlug||href_;
 if(pretty){const e=document.getElementById("ref");e.textContent="Shared with you by "+pretty;e.hidden=false;}
-const link=base+(ref?"#"+ref:"");const txt="The Telivex Index for "+name+" is "+score+"/100. How open is the US to founders in your country?";
+const link=base+(R.code?"?ref="+R.code+(R.bySlug?"&by="+R.bySlug:""):(ref?"#"+ref:""));const txt="The Telivex Index for "+name+" is "+score+"/100. How open is the US to founders in your country?";
 const u=encodeURIComponent(link),t=encodeURIComponent(txt);
 document.getElementById("sh_wa").href="https://wa.me/?text="+t+"%20"+u;
 document.getElementById("sh_x").href="https://twitter.com/intent/tweet?text="+t+"&url="+u;
@@ -125,7 +127,7 @@ document.getElementById("sh_fb").href="https://www.facebook.com/sharer/sharer.ph
 document.getElementById("sh_cp").addEventListener("click",e=>{navigator.clipboard?.writeText(link).then(()=>{e.target.textContent="Link Copied";});});
 document.querySelectorAll('a[href^="/telivex-score/#"]').forEach(a=>{if(ref)a.href+="--"+ref;});
 }</script>
-<script>document.getElementById("country").addEventListener("change",e=>{if(e.target.value)location.href="/telivex-index/"+e.target.value+"/"+location.hash;});</script>
+<script>document.getElementById("country").addEventListener("change",e=>{if(e.target.value)location.href="/telivex-index/"+e.target.value+"/"+location.search+location.hash;});</script>
 <footer><div class="wrap"><img src="/telivex-index/logo.png" width="470" height="195" alt="TelivexUSA">The Telivex Index is a guide built from public sources checked in December 2026: the IRS list of US income tax treaties, the FATF list of jurisdictions under increased monitoring (October 2026), Stripe's list of supported countries, the published account rules of popular US online banks and TelivexUSA research on local founder creators and hubs. Rules change, so check with each provider before you act. This page is general information, not legal, tax or financial advice. TelivexUSA does not promise any credit score, credit limit, bank account or approval. TelivexUSA is not affiliated with any bank, payment provider, credit bureau or government body.<p style="margin-top:10px">© 2026 TelivexUSA Business Solutions LLC · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refunds.html">Refunds</a></p></div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e13bf757106440738de8463369f20ec3"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
