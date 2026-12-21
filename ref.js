@@ -13,6 +13,7 @@
   }
   var q = new URLSearchParams(location.search), code = norm(q.get('ref')), by = nice(q.get('by')), saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (String(q.get('ref') || '').toLowerCase() === 'none') { try { localStorage.removeItem(KEY); } catch (e) {} saved = null; }
   if (code) {
     try { localStorage.setItem(KEY, JSON.stringify({ c: code, n: by, t: Date.now() })); } catch (e) {}
   } else if (saved && norm(saved.c) && Date.now() - saved.t < DAYS * 864e5) {
