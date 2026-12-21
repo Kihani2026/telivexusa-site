@@ -27,7 +27,7 @@
     var h = a.getAttribute('href'); if (!h || h.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(h)) return;
     var u; try { u = new URL(h, location.href); } catch (e) { return; }
     if (u.hostname === 'buy.stripe.com') { u.searchParams.set('client_reference_id', code); }
-    else if (/(^|\.)telivexusa\.com$/.test(u.hostname) && /^\/(telivex-score|telivex-index|launchpad)/i.test(u.pathname)) {
+    else if (/(^|\.)telivexusa\.com$/.test(u.hostname) && /^\/(telivex-score|telivex-index|telivex-file-review|launchpad)/i.test(u.pathname)) {
       u.searchParams.set('ref', code); if (bySlug) u.searchParams.set('by', bySlug); else u.searchParams.delete('by');
     } else return;
     a.setAttribute('href', u.toString());

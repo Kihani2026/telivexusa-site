@@ -152,6 +152,7 @@ footer img{width:150px;display:block;margin-bottom:12px}
 <div class="progress" id="progress"></div>
 <div id="joinNow" hidden style="margin-top:16px"><a class="btn joinLink" href="https://www.telivexusa.com/launchpad">Join Launchpad</a><div id="joinSmall" style="font-size:13px;color:#c9d0e6;margin-top:8px">$79 to join, then $59 a month. Tradelines report to Dun &amp; Bradstreet, Equifax and Experian.</div></div>
 <div id="planWrap" hidden><h3 style="margin-top:18px;font-size:24px">Your Fix Plan</h3><ol class="plan" id="plan"></ol></div>
+<div id="frWrap" hidden style="margin-top:18px;padding-top:14px;border-top:1px solid #26305a"><h3 style="font-size:22px">See What The Bureaus Already Have</h3><p style="color:#c9d0e6;font-size:14px;margin:6px 0 12px">Your score shows what to fix. A free File Review shows what Dun &amp; Bradstreet and Experian already have on file for your LLC.</p><a class="btn alt" href="/telivex-file-review/">Get A Free File Review</a></div>
 <div id="bureaus"></div>
 </div>
 
@@ -295,7 +296,7 @@ const band=all?BANDS.find(b=>total>=b[0])[1]:"";
 $("band").textContent=all?band:"Answer all 8 questions to see your score";
 gaps.sort((a,b)=>b[0]-a[0]);
 if(all&&country&&country[1]){const g=gaps.find(x=>x[1][0].startsWith("Open a US business bank"));if(g)g[1]=[g[1][0],`Some popular US online banks don't accept residents of ${country[0]}, so check each bank's country list before you apply.`];}
-$("planWrap").hidden=!all;$("joinNow").hidden=!all;
+$("planWrap").hidden=!all;$("frWrap").hidden=!all;$("joinNow").hidden=!all;
 $("plan").innerHTML=gaps.length?gaps.map(g=>`<li><b>${esc(g[1][0])}</b>${esc(g[1][1])}</li>`).join(""):`<li><b>Your foundation is in place</b>Keep paying vendors early and check each bureau file every quarter.</li>`;
 const rows=B.map(([id,name,tgt])=>{const v=parseInt($(id).value,10);if(!(v>=1&&v<=100))return "";
 return `<div class="b"><div class="row2"><span>${name}</span><span class="${v>=tgt?"at":"below"}">${v} of 100 · ${v>=tgt?"At Or Above Target":"Below Target"}</span></div><div class="bar"><i style="width:${v}%"></i><s style="left:${tgt}%"></s></div></div>`;}).join("");
