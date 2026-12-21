@@ -205,7 +205,7 @@ footer img{width:150px;display:block;margin-bottom:12px}
 {
 /* Settings for go-live */
 const SITE="https://www.telivexusa.com/telivex-score/";
-const FORM_ENDPOINT=""; /* address of the Brevo embedded form (the form's action); the email box stays hidden until it is set */
+const FORM_ENDPOINT="https://647a71ec.sibforms.com/serve/MUIFAAP6NkqMoIu9Kjvn7oZ7WzDRbESACeUTD1lOeHpgC_BZOcvv5UqKrhMhnUD_etqujcJCUAbYE7oRwTAi66s7TK76AISf3e10GNDBlwALkY9tUlZF3a9GelSNgggl0Hhb0wnk0Ozag994e5pJl36AhOvt2qCZv4vTQviosWCzmUhPm-07t4nGFGnUbKbhrzRMj_rFTO0XYeW7YA=="; /* address of the Brevo embedded form (the form's action); the email box stays hidden until it is set */
 const WORDING="A"; /* A = $79 join + tradelines report to 3 bureaus. B = free join under the 2027 Promo + Net 30 account with TelivexUSA */
 const FREE_JOIN="https://buy.stripe.com/14AeVc96QaOR48yey22cg08";
 if(WORDING==="B"){
@@ -340,7 +340,7 @@ $("l_go").disabled=true;m.textContent="Sending...";
 const fd=new FormData();
 const add=(k,v)=>fd.append(k,v==null?"":String(v));
 add("EMAIL",email);add("FIRSTNAME",name);add("SCORE",last.score);add("BAND",last.band);add("EDITION",last.edition);add("COUNTRY",last.country);add("SHARED_BY",((window.TVX_REF&&TVX_REF.code?TVX_REF.code+" ":"")+ref).trim());
-add("PLAN",last.plan.join(" | "));add("FIX1",last.plan[0]||"");add("FIX2",last.plan[1]||"");add("FIX3",last.plan[2]||"");add("email_address_check","");add("locale","en");
+add("PLAN",last.plan.join(" | "));add("FIX1",last.plan[0]||"");add("FIX2",last.plan[1]||"");add("FIX3",last.plan[2]||"");add("email_address_check","");add("locale","en");add("html_type","simple");
 fetch(FORM_ENDPOINT,{method:"POST",mode:"no-cors",body:fd})
 .then(()=>{m.textContent="Sent. Check your inbox for your fix plan.";$("lead").reset();})
 .catch(()=>{m.textContent="That didn't go through. Please try again.";})
