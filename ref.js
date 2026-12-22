@@ -1,6 +1,6 @@
 /* TelivexUSA partner links.
    A partner link looks like /telivex-index/nigeria/?ref=LP-0001 (optional &by=first-last).
-   The code is kept for 60 days on this device, added to Telivex and Launchpad links
+   The code is kept for 60 days on this device, added to Telivex and Telivex Launchpad links
    and sent to Stripe checkout as client_reference_id.
    The partner's name comes only from their own link (by=). Keep partner lists off this public file. */
 (function () {

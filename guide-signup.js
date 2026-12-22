@@ -1,4 +1,4 @@
-/* TelivexUSA guide email box: added before the Launchpad offer on each guide page. */
+/* TelivexUSA guide email box: added before the Telivex Launchpad offer on each guide page. */
 (function () {
   var ENDPOINT = "https://647a71ec.sibforms.com/serve/MUIFAAP6NkqMoIu9Kjvn7oZ7WzDRbESACeUTD1lOeHpgC_BZOcvv5UqKrhMhnUD_etqujcJCUAbYE7oRwTAi66s7TK76AISf3e10GNDBlwALkY9tUlZF3a9GelSNgggl0Hhb0wnk0Ozag994e5pJl36AhOvt2qCZv4vTQviosWCzmUhPm-07t4nGFGnUbKbhrzRMj_rFTO0XYeW7YA==";
   function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }

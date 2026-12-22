@@ -1,4 +1,4 @@
-/* Launchpad pop-up flyer. Shows once per visitor every 7 days:
+/* Telivex Launchpad pop-up flyer. Shows once per visitor every 7 days:
    after 12 seconds, after scrolling 45% of the page, or when a desktop visitor moves to leave.
    Closes with the X, the Esc key or a click outside the card. */
 (function () {
@@ -42,7 +42,7 @@
   var html = '' +
     '<div class="tvx-lp" role="dialog" aria-modal="true" aria-labelledby="tvx-lp-h">' +
       '<button class="tvx-lp-x" type="button" aria-label="Close">&times;</button>' +
-      '<div class="tvx-lp-flag">' + flag + '<span class="tvx-lp-eye">Launchpad</span></div>' +
+      '<div class="tvx-lp-flag">' + flag + '<span class="tvx-lp-eye">Telivex Launchpad</span></div>' +
       '<h2 id="tvx-lp-h">Build Business Credit The SMART Way</h2>' +
       '<p class="tvx-lp-sub">EIN Only · No SSN · No PG</p>' +
       '<ul>' +
@@ -52,7 +52,7 @@
         '<li>Get Your First Net 30 Account</li>' +
       '</ul>' +
       '<div class="tvx-lp-price"><b>$79</b><span>To Join · Then $59 A Month, Net 30</span></div>' +
-      '<a class="tvx-lp-go" href="' + JOIN + '" rel="noopener">Join Launchpad</a>' +
+      '<a class="tvx-lp-go" href="' + JOIN + '" rel="noopener">Join Telivex Launchpad</a>' +
       '<a class="tvx-lp-more" href="' + MORE + '">See What\u2019s Included</a>' +
     '</div>';
 
