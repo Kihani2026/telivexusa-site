@@ -1,0 +1,10 @@
+{const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+$('tp')?.addEventListener('click',()=>{$('tp').textContent=$('tick').classList.toggle('off')?'Play Motion':'Pause Motion'});
+const go=()=>{const e=location.hash&&$(decodeURIComponent(location.hash.slice(1)));if(!e)return;if(e.tagName==='DETAILS')e.open=true;const d=e.closest('details');if(d)d.open=true;e.scrollIntoView();const h=e.matches('h1,h2,h3,summary')?e:e.querySelector('summary,h2,h3');if(h){if(h.tagName!=='SUMMARY')h.tabIndex=-1;h.focus({preventScroll:true})}};addEventListener('hashchange',go);go();
+const HOL=['easter','family','student','christmas'];$('tf')?.addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b)return;for(const x of $('tf').children)x.setAttribute('aria-pressed',x===b);for(const d of $('trips').children){const k=d.id.slice(2),h=HOL.includes(k);d.hidden=b.dataset.tf==='all'?false:(b.dataset.tf==='h')!==h}});
+const s=$('b-trip');if(s){const f=()=>{$('bd').innerHTML=$('t-'+s.value).innerHTML};s.addEventListener('change',f);const w=q.get('trip');s.value=w&&$('t-'+w)?w:'family';f()}
+const l=$('f-pillar'),w=q.get('for');if(l&&w){const t=w.slice(0,60);if(![...l.options].some(o=>o.text===t))l.add(new Option(t));l.value=t}
+const send=(f,o,m,x)=>$(f)?.addEventListener('submit',e=>{e.preventDefault();const t=x();$(o).textContent=t;const n='Nothing has been sent yet.';navigator.clipboard?.writeText(t).then(()=>$(m).textContent='Copied. Now paste it into an email. '+n,()=>$(m).textContent='Copy the text below into an email. '+n)});
+send('pf','po','pm',()=>'VIATICANA Request\n'+[...document.querySelectorAll('#pf input,#pf select,#pf textarea')].filter(i=>i.value).map(i=>i.parentNode.firstChild.textContent+': '+i.value).join('\n'));
+send('bf','bo','bm',()=>`VIATICANA Booking Request\nTrip: ${s.selectedOptions[0].text}\nLead Traveler: ${$('b-name').value}\nEmail: ${$('b-email').value}\nTravelers: ${$('b-num').value}\nChildren Under 16: ${$('b-kids').value}`);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElement.closest?.('.dd'))document.activeElement.blur()})}
