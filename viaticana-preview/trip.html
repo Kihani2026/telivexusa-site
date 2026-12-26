@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Build your trip</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d15);--ink:light-dark(#17261e,#eef3ec);--soft:light-dark(#f4efe4,#14291f);--line:light-dark(#cfc5b0,#38523f);--green:#0f4630;--gold:#e3ae2f;--brown:light-dark(#74451f,#e0a873);--mute:light-dark(#54605a,#b3c2b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:21px}p{margin:8px 0 0;max-width:68ch}
+.band{padding:clamp(26px,4vw,54px) max(5vw,16px)}.band>*{max-width:1200px;margin-inline:auto}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--gold);color:#1d1a0d;border:0;border-radius:6px;padding:10px 18px;font-weight:700}.ghost{background:none;border:1.5px solid currentColor;border-radius:6px;padding:9px 16px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}small,.s{font-size:15px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--bg:light-dark(#fff,#08130e);--soft:light-dark(#faf8f3,#0c1a14);--line:light-dark(#e4ddcd,#22382d);--green:#082619;--gold:#d9ae4a;--brown:light-dark(#7a5a1e,#dcb765)}
+body{font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}h1,h2,h3{letter-spacing:-.012em}
+.btn,.ghost{border-radius:2px;font-weight:600;font-size:15px;letter-spacing:.03em;transition:background .35s,color .35s,box-shadow .35s}
+
+#top{background:radial-gradient(ellipse 55% 50% at 80% 10%,rgba(217,174,74,.17),transparent 70%),#082619!important}.pass{border-radius:2px!important;box-shadow:none!important;background:#fdfbf5!important}.st{border-width:1px!important}.st[aria-pressed=true]{transform:none!important;background:#082619!important;border:1px solid #d9ae4a!important}
+.sf{border-radius:0!important;border-width:1px!important;background:none!important;border-color:var(--line)!important}.sf[aria-pressed=true]{background:#082619!important;border-color:var(--gold)!important}.price,select,input{border-radius:2px!important}
+</style><meta name="robots" content="noindex,nofollow,noarchive"></head><body>
+<style>
+#top{background:var(--green);color:#fff}#top .s{color:#d6e5da}
+.alert{background:#fff3cf;color:#3a2a05;padding:12px max(5vw,16px)}.alert p{margin:0 auto;max-width:1200px;font-size:16px}
+.pass{background:#fbf6e8;color:#2a2418;border-radius:14px;padding:clamp(14px,2.4vw,28px);margin-top:22px;display:grid;gap:18px;box-shadow:0 10px 0 #0a3322}
+.reg h3{color:#74451f;font-size:19px;margin-bottom:8px}.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #b7a27c;background:none;color:#5b513f;padding:8px;font-size:14px;line-height:1.15;display:grid;place-content:center;text-align:center;transition:transform .15s}
+.st b{display:block;font-size:14px}.st i{font-style:normal;font-size:13px;margin-top:3px}
+.st[aria-pressed=true]{border:3px double #0f4630;background:#0f4630;color:#fff;transform:rotate(-5deg)}.st[aria-pressed=true] i{color:#ffdc85}
+</style>
+<header id="top" class="band"><h1>Build Your Uganda Pilgrimage</h1><p>Stamp the shrines you want, add a safari and choose your dates. Your route appears as you go.</p>
+<div class="row" style="margin-top:14px"><b id="count"></b><button class="ghost" id="clear">Clear All</button><button class="ghost" id="undo">Undo</button></div>
+<div class="pass" id="pass"></div></header>
+<style>
+#saf .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px auto 30px}
+.sw{display:flex;flex-direction:column}.sw .sf{flex:1}.sw a{font-size:15px;font-weight:600;color:var(--brown);padding:10px 4px;min-height:44px}
+.sf{text-align:left;background:var(--soft);border:2px solid transparent;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.sf b{font-size:18px}.sf span{font-size:15px}.sf em{font-style:normal;font-weight:600;color:var(--brown);font-size:15px;margin-top:auto;padding-top:6px}
+.sf[aria-pressed=true]{border-color:var(--gold);background:var(--green);color:#fff}.sf[aria-pressed=true] em{color:#ffdc85}
+</style>
+<section id="saf" class="band"><h2>Add A Safari</h2><p>Each stop shows the days it needs and any extra permit.</p>
+<h3 style="margin-top:22px">Popular Hotspots</h3><div class="grid" id="hot"></div><h3>Off The Beaten Path</h3><div class="grid" id="off"></div>
+</section>
+<style>
+#plan{background:var(--soft)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,52px);margin-top:20px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}label{display:block;font-weight:600;margin-bottom:14px}select,input{display:block;width:100%;min-height:46px;font-size:16px;font-weight:400;margin-top:4px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}
+.price{background:var(--green);color:#fff;border-radius:12px;padding:22px}.price strong{display:block;font:400 clamp(32px,4.6vw,46px)/1.1 Marcellus,Georgia,serif;color:#ffdc85}.price dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:14px 0 0}.price dd{margin:0;text-align:right;font-weight:600}
+#route{list-style:none;padding:0;margin:16px 0 0}#route li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}#route b{color:var(--brown)}
+#notes{padding-left:20px;margin:14px 0 0}#notes li{margin-bottom:6px}
+</style>
+<section id="plan" class="band"><h2>Your Trip And Route</h2><div class="two"><div>
+<label for="dep">Travel Date<select id="dep"></select></label>
+<label for="start" id="ownw" hidden>Your Arrival Date<input type="date" id="start" min="2027-03-01"></label>
+<label for="grp">Group Size<input type="number" id="grp" min="2" max="60" inputmode="numeric"></label>
+<label for="comf">Comfort Level<select id="comf"><option value="0">Simple: Guesthouses And Retreat Centers</option><option value="1">Comfortable: Good Hotels And Mid-Range Lodges</option><option value="2">Premium: Top Hotels And Lodges</option></select></label>
+<label for="age">Youngest Traveler<select id="age"><option value="18">18 Or Older</option><option value="15">15 To 17</option><option value="12">12 To 14</option><option value="5">5 To 11</option></select></label>
+<label for="rest">Rest, Prayer Or Service Days<input type="number" id="rest" min="0" max="6" inputmode="numeric"></label></div>
+<div><div class="price" aria-live="polite"><span id="days"></span><strong id="pp">Price On Request</strong><dl id="dl"></dl></div>
+<ol id="route"></ol><ul id="notes"></ul>
+<div class="row" style="margin-top:14px"><button class="btn" id="copy">Copy My Trip</button><span id="msg" role="status"></span></div><p class="s">Send it to director@viaticana.com or call 202-821-3048 to plan your trip.</p></div></div></section>
+<style>
+.f{margin:16px auto}.f button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+#months{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:22px}
+.mo table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;table-layout:fixed}.mo th{font-weight:400;color:var(--mute);font-size:13px}.mo td{text-align:center;height:28px}
+.key{font-size:15px;line-height:1.3;margin-top:6px}.key button{display:block;width:100%;text-align:left;background:none;border:0;border-left:8px solid var(--k);padding:6px 10px;margin-top:4px}.key button:hover{text-decoration:underline}
+#inc{background:var(--green);color:#fff}#inc ul{padding-left:20px;margin:10px 0 0}#inc .s{color:#d6e5da}#inc a{color:#ffdc85}
+</style>
+<section id="cal" class="band"><h2>Pilgrimage Calendar, March 2027 To February 2028</h2><p>Choose a trip to load it into the builder.</p><div class="row f" id="filt"></div><div id="months"></div></section>
+<section id="inc" class="band"><h2>What Is Included</h2><div class="two"><div><h3>Included</h3><ul><li>Lodging with two sharing and most meals</li><li>Ground transport, guide and park entry</li><li>Shrine visits, daily Mass plan and the Uganda Shrine Passport</li><li>Permits for the safari stops you choose</li></ul></div><div><h3>Not Included</h3><ul><li>International flights. Washington to Entebbe often runs about $850 to $1,650 round trip</li><li>Visa, vaccinations, travel insurance and tips</li><li>Single room and personal spending</li></ul></div></div>
+<p class="s" style="margin-top:20px">Trip dates are proposed. Gorilla, chimpanzee and golden monkey permits come from the <a href="https://ugandawildlife.org/wp-content/uploads/2026/10/UWA-Revised-Conservation-Tariff.pdf">Uganda Wildlife Authority tariff, January 2027 to June 2028</a>. Final costs are confirmed before you book.</p></section>
+<script>
+{
+const $=i=>document.getElementById(i),R={k:'Kampala And Entebbe',c:'Central And South',w:'West',n:'North',e:'East'};
+const S=[['kigungu','Kigungu','Feb 17','k'],['nabulagala','Nabulagala','Jun 25','k'],['nabunnya','Mapeera-Nabunnya','May 12','k'],['rubaga','Rubaga','Any Time','k'],['munyonyo','Munyonyo','Late May','k'],['oldkla','Old Kampala','Late May','k'],['namugongo','Namugongo','Jun 3','k'],['kiwamirembe','Kiwamirembe','Any Time','k'],['bukalango','Mount Sion Bukalango','Any Time','k'],['mityana','Kiyinda And Mityana','Late May','c'],['villa','Villa Maria','Any Time','c'],['birinzi','Birinzi','Ask First','c'],['kiteredde','Kiteredde','Ask First','c'],['bugoma','Bugoma','Mid-Feb','c'],['katoosa','Katoosa','Jan 27','w'],['nyamitanga','Nyamitanga','Any Time','w'],['calvary','Calvary Hill','First Fridays','w'],['paimol','Paimol','Oct 20','n'],['lodonga','Lodonga','Dec 8','n']];
+// id,name,what,days,region,extraLow,extraHigh,minAge,label
+const F=[['murchison','Murchison Falls','Nile boat trip, giants of the savanna and the famous falls. Pairs with Paimol or Lodonga.',2,'n',0,0,0],['queen','Queen Elizabeth','Kazinga Channel boat, elephants and hippos. Pairs with Katoosa.',2,'w',0,0,0],['bwindi','Bwindi Gorillas','One hour with a mountain gorilla family.',2,'w',800,800,15,'$800 permit, $600 in April, May and November'],['kibale','Kibale Chimpanzees','Forest tracking near Fort Portal. Pairs with Katoosa.',1,'w',250,250,12,'$250 permit'],['jinja','Jinja And The Source Of The Nile','Boat ride where the Nile leaves Lake Victoria.',1,'e',30,60,0,'About $30 to $60 extra'],['ziwa','Ziwa Rhinos','Walk with rangers to see rhinos, on the road north.',1,'n',50,100,0,'About $50 to $100 extra'],['ngamba','Ngamba Chimpanzee Island','Sanctuary for rescued chimpanzees, by boat from Entebbe.',1,'k',100,200,0,'About $100 to $200 extra'],
+['kidepo','Kidepo Valley','Uganda’s most remote savanna park. Pairs with Paimol.',3,'n',0,0,0],['mburo','Lake Mburo','Zebras, walking safaris and a boat trip. Easy with children.',2,'w',0,0,0],['semuliki','Semuliki','Lowland rainforest and hot springs beyond Fort Portal.',1,'w',0,0,0],['sipi','Sipi Falls','Three waterfalls and coffee farms on Mount Elgon.',2,'e',0,0,0],['pian','Pian Upe','A quiet wildlife reserve on the edge of Karamoja.',1,'e',0,0,0],['ssese','Ssese Islands','Beaches and forest on Lake Victoria. Pairs with Bugoma.',2,'c',0,0,0],['bunyonyi','Lake Bunyonyi','Canoes among green hills and small islands.',2,'w',0,0,0],['mgahinga','Mgahinga Golden Monkeys','Volcano country with playful golden monkeys.',1,'w',60,60,0,'$60 permit']];
+const HOT=7,K='kigungu nabulagala rubaga munyonyo namugongo kiwamirembe'.split(' ');
+// id,name,start,days,type,shrines,safari,rest | world: price
+const T=[['easter','Easter In Uganda','2027-03-27',8,'h',[...K,'mityana','nyamitanga'],['mburo'],0],['rome','Rome And Assisi','2027-03-26',10,'v'],['martyrs','Uganda Martyrs Pilgrimage','2027-05-30',12,'a',[...K,'oldkla','mityana','katoosa'],['queen','bunyonyi'],1],['family','Family Shrines And Safari','2027-06-19',12,'h',[...K,'mityana','villa','katoosa','nyamitanga'],['mburo','semuliki'],1],['student','Student Shrine And Service','2027-07-05',10,'h',[...K,'mityana','nyamitanga','calvary'],['mburo'],2],['fatima','Fátima And Santiago','2027-07-18',10,'v'],['seoul','World Youth Day, Seoul','2027-08-03',6,'v'],['guadalupe','Our Lady Of Guadalupe','2027-09-10',6,'v'],['paimol','Northern Shrines','2027-10-16',8,'a',['kigungu','munyonyo','namugongo','paimol'],['murchison'],1],['kibeho','Kibeho, Rwanda','2027-11-25',6,'v'],['lodonga','Lodonga And West Nile','2027-12-04',8,'a',['kigungu','munyonyo','namugongo','lodonga'],['ziwa','murchison'],0],['christmas','Christmas In Uganda','2027-12-24',8,'h',[...K,'villa'],['ngamba','jinja'],1],['romex','Christmas In Rome','2027-12-23',8,'v'],['west','Western Shrines','2028-01-23',8,'a',['kigungu','munyonyo','namugongo','katoosa','nyamitanga'],['queen','semuliki'],0],['landed','Where The Faith Landed','2028-02-13',8,'a',[...K,'bugoma','mityana'],['ssese'],0]];
+const GRAND=['grand','Grand Uganda Trail, By Request','',16,'a',[...K,'mityana','katoosa','paimol'],['bwindi','sipi','kidepo'],1];
+const TY={h:['School Holiday','#e3ae2f'],a:['Any-Time','#2f8f63'],v:['World Shrine','#b5673a']};
+const PAIR={namugongo:'Rome',kiwamirembe:'Lourdes',kigungu:'Santiago de Compostela',paimol:'Fátima',lodonga:'Kibeho'};
+const base=()=>({sh:[...T[3][5]],sf:[...T[3][6]],dep:'family',own:'',grp:20,comf:1,age:5,rest:1});
+let st=base(),hist=[],fl='all';
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),fmt=(d,y)=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',...(y?{year:'numeric'}:{})}),usd=n=>'$'+n.toLocaleString('en-US'),r50=n=>Math.round(n/50)*50,pl=n=>n+(n===1?' Day':' Days');
+function calc(s){
+ const has=x=>s.sh.includes(x),nm=x=>S.find(q=>q[0]===x)[1],inR=S.filter(x=>has(x[0])),kk=inR.filter(x=>x[3]==='k').map(x=>x[1]),L=[],ss=r=>F.filter(f=>s.sf.includes(f[0])&&f[4]===r).forEach(f=>L.push([f[3],f[1]+(f[0]==='bwindi'?'':' Safari Stop'),1]));
+ L.push([1,'Arrive in Entebbe, welcome and opening Mass']);
+ if(kk.length)L.push([Math.ceil(kk.length/3),'Shrines: '+kk.join(', ')]);ss('k');
+ if(has('mityana'))L.push([1,'Shrine: Kiyinda And Mityana']);
+ const m=['villa','birinzi','kiteredde'].filter(has);if(m.length)L.push([Math.ceil(m.length/2),'Shrines: '+m.map(nm).join(', ')]);
+ if(has('bugoma'))L.push([1,'Shrine: Bugoma']);ss('c');
+ if(has('katoosa'))L.push([1,'Shrine: Katoosa']);
+ const a=['nyamitanga','calvary'].filter(has);if(a.length)L.push([1,'Shrines: '+a.map(nm).join(', ')]);ss('w');
+ if(has('paimol'))L.push([2,'Shrine: Paimol, with the road north']);if(has('lodonga'))L.push([2,'Shrine: Lodonga, with the road to West Nile']);ss('n');ss('e');
+ if(s.rest)L.push([s.rest,'Rest, prayer or service']);L.push([1,'Passport ceremony and departure']);
+ const safari=L.filter(x=>x[2]).reduce((n,x)=>n+x[0],0),tot=L.reduce((n,x)=>n+x[0],0),shrine=tot-safari;
+ const start=s.dep==='own'?s.own:([...T].find(t=>t[0]===s.dep)||[])[2],mon=start?D(start).getMonth():-1,low=[3,4,10].includes(mon);
+ let x1=0,x2=0;F.filter(f=>s.sf.includes(f[0])).forEach(f=>{const g=f[0]==='bwindi'&&low?-200:0;x1+=f[5]+g;x2+=f[6]+g});
+ const c=[.8,1,1.6][s.comf],g=s.grp<10?1.35:s.grp<15?1.15:s.grp<25?1:.95;
+ return{L,tot,shrine,safari,x1,x2,start}
+}
+function draw(){
+ $('count').textContent=st.sh.length+' Of 19 Shrines Stamped';$('undo').disabled=!hist.length;
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',st.sh.includes(b.dataset.s)));
+ document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',st.sf.includes(b.dataset.f)));
+ for(const i of['dep','comf','age'])$(i).value=st[i];for(const i of['grp','rest'])if(document.activeElement!==$(i))$(i).value=st[i];if(document.activeElement!==$('start'))$('start').value=st.own;$('ownw').hidden=st.dep!=='own';
+ const c=calc(st),n=[],t=T.find(x=>x[0]===st.dep);
+ $('days').textContent=pl(c.tot)+(c.start?', '+fmt(D(c.start))+' to '+fmt(add(D(c.start),c.tot-1),1):', Dates To Be Agreed');
+ $('dl').innerHTML=[['Shrine, Travel And Rest Days',c.shrine],['Safari Days',c.safari]].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+ let d=1;$('route').innerHTML=c.L.map(x=>{const a=d,b=d+x[0]-1;d=b+1;return`<li><b>${a===b?'Day '+a:'Days '+a+'–'+b}</b><span>${x[1]}</span></li>`}).join('');
+ if(!st.sh.length)n.push('Stamp at least one shrine to make this a pilgrimage.');
+ if(t&&c.tot!==t[3])n.push(`The planned ${t[1]} departure is ${t[3]} days. Your version is ${c.tot} days, so it would run as a private group trip.`);
+ F.filter(f=>st.sf.includes(f[0])&&f[7]>st.age).forEach(f=>n.push(`${f[1]} has a minimum age of ${f[7]}. Younger travelers need another activity that day.`));
+ const rg=new Set([...S.filter(x=>st.sh.includes(x[0])).map(x=>x[3]),...F.filter(x=>st.sf.includes(x[0])).map(x=>x[4])]);
+ if((rg.has('n')||rg.has('e'))&&rg.has('w'))n.push('This route crosses the country. Expect long drives, an extra day or a domestic flight that is not priced here.');
+ if(c.tot>16)n.push('Trips over 16 days are quoted by hand.');
+ const p=st.sh.filter(x=>PAIR[x]).slice(0,3);if(p.length)n.push('Your next pilgrimage could be '+p.map(x=>PAIR[x]).join(' or ')+', the world shrine paired with '+(p.length>1?'your stamps.':'your stamp.'));
+ $('notes').innerHTML=n.map(x=>`<li>${x}</li>`).join('');
+ try{localStorage.setItem('viaticana-trip',JSON.stringify(st))}catch(e){}
+}
+const set=(o,q)=>{if(!q){hist.push(JSON.stringify(st));hist=hist.slice(-30)}st={...st,...o};draw()},tog=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
+$('pass').innerHTML=['k','c','w','n'].map(r=>`<div class="reg"><h3>${R[r]}</h3><div class="stamps">${S.filter(x=>x[3]===r).map(x=>`<button class="st" data-s="${x[0]}"><b>${x[1]}</b><i>${x[2]}</i></button>`).join('')}</div></div>`).join('');
+const card=f=>`<div class="sw"><button class="sf" data-f="${f[0]}"><b>${f[1]}</b><span>${f[2]}</span><em>${pl(f[3])}${f[8]?'. '+f[8]:''}${f[7]?'. Ages '+f[7]+' and up':''}</em></button></div>`;
+$('hot').innerHTML=F.slice(0,HOT).map(card).join('');$('off').innerHTML=F.slice(HOT).map(card).join('');
+const when=t=>fmt(D(t[2]))+' to '+fmt(add(D(t[2]),t[3]-1),1),UG=T.filter(t=>t[4]!=='v');
+$('dep').innerHTML=UG.map(t=>`<option value="${t[0]}">${t[1]}, ${when(t)}</option>`).join('')+'<option value="grand">Grand Uganda Trail, 16 Days By Request</option><option value="own">Choose My Own Date</option>';
+function cal(){
+ $('filt').innerHTML=[['all','All Trips'],...Object.entries(TY).map(([k,v])=>[k,v[0]])].map(x=>`<button class="ghost" data-c="${x[0]}" aria-pressed="${fl===x[0]}">${x[1]}</button>`).join('');
+ const V=T.filter(t=>fl==='all'||t[4]===fl);let h='';
+ for(let m=0;m<12;m++){const f=new Date(2027,2+m,1),y=f.getFullYear(),mo=f.getMonth(),n=new Date(y,mo+1,0).getDate();let c='<tr>'+'<td></td>'.repeat(f.getDay());
+  for(let d=1;d<=n;d++){const x=new Date(y,mo,d),o=V.filter(t=>x>=D(t[2])&&x<=add(D(t[2]),t[3]-1)).map(t=>TY[t[4]][1]);if(d>1&&x.getDay()===0)c+='</tr><tr>';c+=`<td${o.length?` style="font-weight:700;color:#12100a;background:${o.length>1?`linear-gradient(${o[0]} 50%,${o[1]} 50%)`:o[0]}"`:''}>${d}</td>`}
+  const k=V.filter(t=>D(t[2]).getMonth()===mo&&D(t[2]).getFullYear()===y);
+  h+=`<div class="mo"><h3>${f.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h3><table><thead><tr>${['Su','Mo','Tu','We','Th','Fr','Sa'].map(q=>`<th scope="col">${q}</th>`).join('')}</tr></thead><tbody>${c}</tr></tbody></table><div class="key">${k.map(t=>{const w=t[4]==='v',b=`<b>${t[1]}</b><br>${when(t)}`;return w?`<div style="border-left:8px solid ${TY.v[1]};padding:6px 10px;margin-top:4px">${b}</div>`:`<button data-t="${t[0]}" style="--k:${TY[t[4]][1]}">${b}</button>`}).join('')}</div></div>`}
+ $('months').innerHTML=h}
+const load=(id,go)=>{const t=id==='grand'?GRAND:T.find(x=>x[0]===id);set({dep:id,sh:[...t[5]],sf:[...t[6]],rest:t[7]});if(go)$('plan').scrollIntoView()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s)set({sh:tog(st.sh,d.s)});else if(d.f)set({sf:tog(st.sf,d.f)});else if(d.t)load(d.t,1);else if(d.c){fl=d.c;cal()}
+ else if(b.id==='clear')set({sh:[],sf:[],rest:0});else if(b.id==='undo'&&hist.length){st=JSON.parse(hist.pop());draw()}
+ else if(b.id==='copy'){const x='My VIATICANA Trip\n'+$('days').textContent+'\nGroup: '+st.grp+'\n'+[...$('route').children].map(l=>l.children[0].textContent+': '+l.children[1].textContent).join('\n');navigator.clipboard.writeText(x).then(()=>$('msg').textContent='Copied. Paste it into your email.',()=>$('msg').textContent='Copying is blocked here. Take a screenshot instead.')}});
+$('dep').addEventListener('change',e=>e.target.value==='own'?set({dep:'own'}):load(e.target.value));
+for(const i of['comf','age'])$(i).addEventListener('change',e=>set({[i]:+e.target.value}));$('start').addEventListener('change',e=>set({own:e.target.value}));
+for(const[i,a,z]of[['grp',2,60],['rest',0,6]]){$(i).addEventListener('input',e=>{const v=+e.target.value;if(e.target.value!==''&&v>=a&&v<=z)set({[i]:Math.round(v)},1)});$(i).addEventListener('blur',draw)}
+window.claude?.hot?.snapshot(()=>st);
+const boot=d=>{let s=d;if(!s?.sh)try{s=JSON.parse(localStorage.getItem('viaticana-trip'))}catch(e){}if(s?.sh)st={...st,...s};cal();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script></body></html>
