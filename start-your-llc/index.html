@@ -235,6 +235,9 @@ f.addEventListener('submit',function(e){e.preventDefault();m.textContent='';
   return fetch(CONFIRM,{method:'POST',mode:'no-cors',body:c}).catch(function(){})
  }).then(function(){
   var d=document.createElement('div');d.className='panel';d.innerHTML='<h2>We Have Your Details</h2><p>Your confirmation will come to <strong></strong>.</p>';d.querySelector('strong').textContent=mail;
+  var one=plan==='LLC Only',x=document.createElement('div');x.innerHTML='<h3>Already Decided? Pay Now</h3><p></p><p style="margin:1.2rem 0"><a class="btn btn-cyan" target="_blank" rel="noopener"></a></p><p>If we can\'t form your LLC or serve your country, we refund you in full.</p>';
+  x.querySelector('p').textContent=one?'LLC Only: $369, one time.':'LLC + Telivex LaunchPad: $448, then $59 a month on Net 30 terms.';
+  var pay=x.querySelector('a');pay.textContent=one?'Pay $369 Now':'Pay $448 Now';pay.href=(one?'https://buy.stripe.com/fZufZg3Mw2il20qgGa2cg0c':'https://buy.stripe.com/5kQ5kCbeYcWZeNc75A2cg0d')+(code?'?client_reference_id='+encodeURIComponent(code):'');d.appendChild(x);
   f.replaceWith(d);d.scrollIntoView({block:'center'})
  }).catch(function(){m.textContent='That did not go through. Please try again.';b.disabled=false});
 });
