@@ -316,9 +316,9 @@ x.fillStyle="#4d6bfe";x.fillRect(0,0,900,10);x.fillStyle="#b22234";x.fillRect(90
 if(LOGO.complete&&LOGO.naturalWidth)x.drawImage(LOGO,70,48,440,440*100/1101);
 x.fillStyle="#9df4f4";x.font="600 26px Inter, sans-serif";x.fillText("TELIVEX SCORE",70,150);
 x.fillStyle="#ffffff";x.font="700 60px 'Cormorant Garamond', Georgia, serif";x.fillText("My Telivex Score is",70,215);
-x.font="700 220px 'Cormorant Garamond', Georgia, serif";x.fillText(String(last.score),62,425);
+x.font="700 220px 'Cormorant Garamond', Georgia, serif";x.fillText(String(last.score),62,385);
 const w=x.measureText(String(last.score)).width;
-x.font="500 44px Inter, sans-serif";x.fillStyle="#c9d0e6";x.fillText("out of 100",90+w,420);
+x.font="500 44px Inter, sans-serif";x.fillStyle="#c9d0e6";x.fillText("out of 100",90+w,385);
 if(country){x.font="72px 'Twemoji Country Flags','Apple Color Emoji','Segoe UI Emoji',sans-serif";x.fillText(flag(country[2]),1040,420);}
 x.fillStyle="#9df4f4";x.font="700 36px Inter, sans-serif";x.fillText(last.band+(country?` · Founder in ${country[0]}`:" · US Founder"),70,490,1060);
 x.fillStyle="#26305a";x.fillRect(70,520,1060,14);x.fillStyle="#9df4f4";x.fillRect(70,520,10.6*last.score,14);
