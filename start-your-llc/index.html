@@ -200,6 +200,7 @@ button.btn{cursor:pointer;font-family:inherit}
 </div>
 </footer><script src="/ref.js"></script><script>
 (function(){
+var CONFIRM="https://647a71ec.sibforms.com/serve/MUIFAM5qLh4BXH1k0byiJ2aRTsBSomrNICmiszkjv8cK--sO_Pt3Aaf04UNQNaf1eMAiPka0wxvM0VeqVVj0AGBj9GweTXG0iDdpcHys190gihFJBxyzKLVCHMFZ1QY0YQ36n9vVb_AAJ-ikrujmVnSRApBCDeK0vyq3e7HrR17t-jDylpZdAEWVWMjF7N5DampjLrQ82ivljZWvqQ==";
 var ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLScwhQ6QwAQvNcKcFYoSrlL-9jIc3VgvExR6nNqTVUMb3BUSgw/formResponse";
 var f=document.getElementById('llc'),box=document.getElementById('owners'),tpl=box.firstElementChild.cloneNode(true),m=document.getElementById('msg');
 var STOP=['Cuba','Iran','North Korea'];
@@ -229,6 +230,10 @@ f.addEventListener('submit',function(e){e.preventDefault();m.textContent='';
  fd.append('entry.1296422484',own);fd.append('entry.113983046',code);fd.append('entry.130750764',L.join('\n'));
  var b=f.querySelector('button[type=submit]');b.disabled=true;m.textContent='Sending...';
  fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:fd}).then(function(){
+  var c=new FormData(),o=f.querySelector('[name=o_name]').value.trim().split(/\s+/)[0];
+  c.append('EMAIL',mail);c.append('FIRSTNAME',o);c.append('EDITION','llc');c.append('SHARED_BY',code);c.append('email_address_check','');c.append('locale','en');c.append('html_type','simple');
+  return fetch(CONFIRM,{method:'POST',mode:'no-cors',body:c}).catch(function(){})
+ }).then(function(){
   var d=document.createElement('div');d.className='panel';d.innerHTML='<h2>We Have Your Details</h2><p>Your confirmation will come to <strong></strong>.</p>';d.querySelector('strong').textContent=mail;
   f.replaceWith(d);d.scrollIntoView({block:'center'})
  }).catch(function(){m.textContent='That did not go through. Please try again.';b.disabled=false});
