@@ -312,9 +312,9 @@ const LOGO=new Image();LOGO.src=document.querySelector(".top img").src;LOGO.onlo
 function makeCard(){
 const c=document.createElement("canvas");c.width=1200;c.height=630;const x=c.getContext("2d");
 const g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,"#0b0e14");g.addColorStop(1,"#1f2a5a");x.fillStyle=g;x.fillRect(0,0,1200,630);
-x.fillStyle="#b22234";x.fillRect(0,0,1200,10);
-if(LOGO.complete&&LOGO.naturalWidth)x.drawImage(LOGO,830,30,320,133);
-x.fillStyle="#9df4f4";x.font="600 26px Inter, sans-serif";x.fillText("TELIVEX SCORE",70,95);
+x.fillStyle="#4d6bfe";x.fillRect(0,0,900,10);x.fillStyle="#b22234";x.fillRect(900,0,300,10);
+if(LOGO.complete&&LOGO.naturalWidth)x.drawImage(LOGO,70,48,440,440*100/1101);
+x.fillStyle="#9df4f4";x.font="600 26px Inter, sans-serif";x.fillText("TELIVEX SCORE",70,150);
 x.fillStyle="#ffffff";x.font="700 60px 'Cormorant Garamond', Georgia, serif";x.fillText("My Telivex Score is",70,215);
 x.font="700 220px 'Cormorant Garamond', Georgia, serif";x.fillText(String(last.score),62,425);
 const w=x.measureText(String(last.score)).width;
