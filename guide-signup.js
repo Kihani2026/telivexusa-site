@@ -1,4 +1,4 @@
-/* TelivexUSA guide email box: added before the Telivex Launchpad offer on each guide page. */
+/* TelivexUSA guide email box: added before the Telivex LaunchPad offer on each guide page. */
 (function () {
   var ENDPOINT = "https://647a71ec.sibforms.com/serve/MUIFAAP6NkqMoIu9Kjvn7oZ7WzDRbESACeUTD1lOeHpgC_BZOcvv5UqKrhMhnUD_etqujcJCUAbYE7oRwTAi66s7TK76AISf3e10GNDBlwALkY9tUlZF3a9GelSNgggl0Hhb0wnk0Ozag994e5pJl36AhOvt2qCZv4vTQviosWCzmUhPm-07t4nGFGnUbKbhrzRMj_rFTO0XYeW7YA==";
   function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
@@ -19,7 +19,7 @@
     var box = document.createElement('form');
     box.id = 'tvxGuideBox'; box.noValidate = true;
     box.innerHTML = '<h3>Want The Steps By Email?</h3>' +
-      '<p>Five short emails on building your LLC\u2019s business credit. The first one links your free Telivex Score.</p>' +
+      '<p>Five short emails on building your LLC\u2019s Business Credit. The first one links your free Telivex Score.</p>' +
       '<div class="f"><input type="text" name="n" autocomplete="given-name" placeholder="First name" aria-label="First name">' +
       '<input type="email" name="e" autocomplete="email" placeholder="Email address" aria-label="Email address">' +
       '<label><input type="checkbox" name="ok"> Send me these emails and occasional TelivexUSA tips. I can unsubscribe anytime.</label>' +
