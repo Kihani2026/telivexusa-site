@@ -27,13 +27,21 @@
     var h = a.getAttribute('href'); if (!h || h.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(h)) return;
     var u; try { u = new URL(h, location.href); } catch (e) { return; }
     if (u.hostname === 'buy.stripe.com') { u.searchParams.set('client_reference_id', code); }
-    else if (/(^|\.)telivexusa\.com$/.test(u.hostname) && /^\/(telivex-score|telivex-index|launchpad|start-your-llc)/i.test(u.pathname)) {
+    else if (/(^|\.)telivexusa\.com$/.test(u.hostname) && /^\/(telivex-score|telivex-index|launchpad|start-your-llc|guides)/i.test(u.pathname)) {
       u.searchParams.set('ref', code); if (bySlug) u.searchParams.set('by', bySlug); else u.searchParams.delete('by');
     } else return;
     a.setAttribute('href', u.toString());
   }
   function all() { var l = document.querySelectorAll('a[href]'); for (var i = 0; i < l.length; i++) fix(l[i]); }
   window.TVX_REF.fixLinks = all;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+  /* Guides have two versions: the plain address is the general one, ?ref=CODE is the partner one and shows the code. */
+  function mark() {
+    if (!/^\/guides\//.test(location.pathname) || !norm(q.get('ref')) || document.getElementById('tvx-code')) return;
+    var d = document.createElement('div'); d.id = 'tvx-code'; d.textContent = 'Partner Code: ' + code;
+    d.style.cssText = 'background:#1A2138;color:#9DF4F4;font:600 14px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 16px';
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  function go() { all(); mark(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[href]'); if (a) fix(a); }, true);
 })();
